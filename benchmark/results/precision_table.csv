@@ -1,0 +1,6 @@
+variant,mode,file_size_bytes,p50_ms,p95_ms,p99_ms,fps,notes_failures
+FP32,model-only,12265692,84.184,166.818,266.415,10.79,Successful; CPUExecutionProvider
+INT8,model-only,3388509,24.212,48.866,122.424,33.32,Successful; static QDQ quantization; CPUExecutionProvider
+FP32,end-to-end,12265692,104.327,163.546,217.030,9.14,Successful; preprocessing plus ONNX inference plus NMS
+INT8,end-to-end,3388509,37.564,49.884,77.588,25.75,Successful; preprocessing plus ONNX inference plus NMS
+FP16,not benchmarked,, , , ,,Conversion failed validation; graph not topologically sorted; graph_input_cast_0 was not produced before Conv node

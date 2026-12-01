@@ -1,0 +1,31 @@
+{
+  "timestamp": "20261201_153100",
+  "comparison": "FP32 versus INT8 raw ONNX outputs",
+  "frames_compared": 50,
+  "frame_selection": "First 50 frames of fixed benchmark video",
+  "image_size": 640,
+  "provider": "CPUExecutionProvider",
+  "preprocessing": "Same Ultralytics predictor and FP32 input tensor",
+  "output_shape": [
+    1,
+    5,
+    8400
+  ],
+  "aggregate": {
+    "max_absolute_difference": 290.1302795410156,
+    "mean_absolute_difference": 4.819850129879912,
+    "rmse": 8.838096031799392,
+    "cosine_similarity": 0.9993318976156745
+  },
+  "models": {
+    "fp32": {
+      "path": "/Users/ajeetsherkar/transitnexus-sih/models/pothole/best_benchmark.onnx",
+      "sha256": "57e455361cf214140f0e3563f43c20ae2800870b07313cce4558979d6d1a9aba"
+    },
+    "int8": {
+      "path": "/Users/ajeetsherkar/transitnexus-sih/models/pothole/best_int8.onnx",
+      "sha256": "d547402b34c0a3787fd9e51a40b3204fe14edbedc835447abdc9e98f314e5586"
+    }
+  },
+  "note": "Raw numerical output comparison only. This does not establish detection accuracy or mAP."
+}
