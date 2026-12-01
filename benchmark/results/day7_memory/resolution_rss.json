@@ -1,0 +1,27 @@
+{
+  "experiment": "Day 7 S1 peak RSS",
+  "kind": "resolution",
+  "imgsz": 960,
+  "batch": 1,
+  "warmup_iterations": 20,
+  "timed_iterations": 200,
+  "runtime": "ONNX Runtime",
+  "runtime_version": "1.30.0",
+  "provider": [
+    "CPUExecutionProvider"
+  ],
+  "precision": "FP32",
+  "memory": {
+    "baseline_rss_mb": 521.453125,
+    "peak_rss_mb": 536.625,
+    "peak_rss_delta_mb": 15.171875,
+    "sampling_interval_ms": 10.0,
+    "measurement": "Python process RSS"
+  },
+  "notes": [
+    "Fresh process per configuration.",
+    "RSS sampled during warm-up and timed inference.",
+    "Preprocessing and model/session initialization occur before baseline.",
+    "Peak RSS includes Python, model and ONNX Runtime process memory."
+  ]
+}

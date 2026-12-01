@@ -1,0 +1,74 @@
+{
+  "experiment": "Day 7 S1 - Resolution and Batch Sweeps",
+  "runtime": {
+    "name": "ONNX Runtime",
+    "version": "1.30.0",
+    "precision": "FP32",
+    "execution_provider": "CPUExecutionProvider",
+    "model": "models/pothole/day7_dynamic_export/best.onnx"
+  },
+  "reference": {
+    "resolution": 640,
+    "batch_size": 1
+  },
+  "input": {
+    "video": "data/benchmark/bench_clip_fixed.mp4",
+    "source_resolution": "1280x720",
+    "source_fps": 30,
+    "preprocessing": "Ultralytics DetectionPredictor",
+    "rect": false,
+    "confidence_threshold": 0.25,
+    "nms_iou_threshold": 0.7
+  },
+  "benchmark": {
+    "warmup_iterations": 20,
+    "timed_iterations": 200,
+    "resolution_sweep": {
+      "batch_size": 1,
+      "imgsz": [
+        320,
+        480,
+        640,
+        960
+      ]
+    },
+    "batch_sweep": {
+      "imgsz": 640,
+      "batch_sizes": [
+        1,
+        2,
+        4,
+        8
+      ]
+    }
+  },
+  "memory": {
+    "measurement": "psutil process RSS",
+    "unit": "MB",
+    "largest_resolution_config": {
+      "imgsz": 960,
+      "batch": 1
+    },
+    "largest_batch_config": {
+      "imgsz": 640,
+      "batch": 8
+    }
+  },
+  "metrics": [
+    "p50",
+    "p95",
+    "p99",
+    "fps",
+    "rss_mb"
+  ],
+  "output": {
+    "summary_csv": "benchmark/results/sweep_res_batch.csv"
+  },
+  "notes": [
+    "FP32 selected for controlled comparison.",
+    "INT8 excluded because accuracy equivalence has not been validated.",
+    "FP16 excluded because the previous conversion failed ONNX validation.",
+    "Dynamic model compatibility verified for all seven configurations.",
+    "No performance measurements recorded yet."
+  ]
+}

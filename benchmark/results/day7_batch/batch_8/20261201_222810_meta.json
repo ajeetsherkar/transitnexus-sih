@@ -1,0 +1,58 @@
+{
+  "timestamp": "20261201_222810",
+  "summary": {
+    "iterations": 200,
+    "mean_ms": 289.61737084498964,
+    "std_ms": 2.7562308865236655,
+    "median_ms": 290.11206249924726,
+    "p50_ms": 290.11206249924726,
+    "p95_ms": 291.6295565522887,
+    "p99_ms": 295.48922116140596,
+    "min_ms": 282.13354100080323,
+    "max_ms": 305.48758300210466
+  },
+  "environment": {
+    "cpu_model": "arm",
+    "cpu_cores": 8,
+    "ram_gb": 8.0,
+    "operating_system": "macOS-26.5.2-arm64-arm-64bit",
+    "python_version": "3.11.13",
+    "library_versions": {
+      "numpy": "2.4.6",
+      "torch": "2.14.0",
+      "onnxruntime": "1.30.0",
+      "ultralytics": "8.4.142",
+      "opencv-python": "5.0.0.93",
+      "psutil": "7.2.2",
+      "pandas": "3.0.5"
+    },
+    "git_commit": "c19ec1420b55cc598c5a370335da5ee78d3a7e93"
+  },
+  "metadata": {
+    "experiment": "Day 7 S1 batch sweep",
+    "imgsz": 640,
+    "batch": 8,
+    "warmup_iterations": 20,
+    "timed_iterations": 200,
+    "runtime": "ONNX Runtime",
+    "runtime_version": "1.30.0",
+    "provider": [
+      "CPUExecutionProvider"
+    ],
+    "precision": "FP32",
+    "model": "models/pothole/day7_dynamic_export/best.onnx",
+    "model_sha256": "da91105f75e3f99d0c59f68cf7c8c0495630c125fa9b63e9a54d014deb725113",
+    "video": "data/benchmark/bench_clip_fixed.mp4",
+    "timing_scope": "preprocessed batch to ONNX inference",
+    "preprocessing": "Ultralytics DetectionPredictor, rect=False",
+    "unique_preprocessed_batches": 4,
+    "derived_metrics": {
+      "p50_batch_latency_ms": 290.11206249924726,
+      "p95_batch_latency_ms": 291.6295565522887,
+      "p99_batch_latency_ms": 295.48922116140596,
+      "p50_per_frame_latency_ms": 36.26400781240591,
+      "throughput_frames_per_second": 27.575551085611124,
+      "throughput_formula": "batch_size * 1000 / p50_batch_latency_ms"
+    }
+  }
+}
