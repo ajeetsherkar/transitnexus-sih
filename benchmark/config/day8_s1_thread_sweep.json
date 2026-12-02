@@ -1,0 +1,42 @@
+{
+  "experiment": "Day 8 S1 - ONNX Runtime Thread Sweep",
+  "runtime": {
+    "name": "ONNX Runtime",
+    "version": "1.30.0",
+    "precision": "FP32",
+    "execution_provider": "CPUExecutionProvider",
+    "model": "models/pothole/day7_dynamic_export/best.onnx"
+  },
+  "input": {
+    "video": "data/benchmark/bench_clip_fixed.mp4",
+    "resolution": "640x640",
+    "batch_size": 1,
+    "preprocessing": "Ultralytics DetectionPredictor",
+    "rect": false
+  },
+  "thread_sweep": {
+    "intra_op_num_threads": [1, 2, 4, 8],
+    "inter_op_num_threads": 1
+  },
+  "benchmark": {
+    "warmup_iterations": 20,
+    "timed_iterations": 200
+  },
+  "run_to_run_noise": {
+    "process_launches": 3,
+    "warmup_iterations": 20,
+    "timed_iterations": 200
+  },
+  "thermal_drift": {
+    "timed_iterations": 1000
+  },
+  "metrics": [
+    "p50_ms",
+    "p95_ms",
+    "p99_ms",
+    "fps"
+  ],
+  "output": {
+    "thread_sweep_csv": "benchmark/results/day8_s1/thread_sweep.csv"
+  }
+}

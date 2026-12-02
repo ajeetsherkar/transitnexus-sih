@@ -1,0 +1,53 @@
+{
+  "timestamp": "20261202_113632",
+  "summary": {
+    "iterations": 1000,
+    "mean_ms": 38.36511009195965,
+    "std_ms": 7.626092664592512,
+    "median_ms": 35.75514599833696,
+    "p50_ms": 35.75514599833696,
+    "p95_ms": 51.21044170100503,
+    "p99_ms": 63.94512582755851,
+    "min_ms": 32.8919589992438,
+    "max_ms": 122.51329200080363
+  },
+  "environment": {
+    "cpu_model": "arm",
+    "cpu_cores": 8,
+    "ram_gb": 8.0,
+    "operating_system": "macOS-26.5.2-arm64-arm-64bit",
+    "python_version": "3.11.13",
+    "library_versions": {
+      "numpy": "2.4.6",
+      "torch": "2.14.0",
+      "onnxruntime": "1.30.0",
+      "ultralytics": "8.4.142",
+      "opencv-python": "5.0.0.93",
+      "psutil": "7.2.2",
+      "pandas": "3.0.5"
+    },
+    "git_commit": "e4b5c4905ea8175599cf3f8f577d8c84f3f50bdf"
+  },
+  "metadata": {
+    "experiment": "Day 8 S1 1000-iteration latency drift test",
+    "intra_op_num_threads": 4,
+    "inter_op_num_threads": 1,
+    "imgsz": 640,
+    "batch": 1,
+    "warmup_iterations": 20,
+    "timed_iterations": 1000,
+    "block_size": 100,
+    "runtime": "ONNX Runtime",
+    "runtime_version": "1.30.0",
+    "provider": [
+      "CPUExecutionProvider"
+    ],
+    "precision": "FP32",
+    "model": "models/pothole/day7_dynamic_export/best.onnx",
+    "model_sha256": "da91105f75e3f99d0c59f68cf7c8c0495630c125fa9b63e9a54d014deb725113",
+    "video": "data/benchmark/bench_clip_fixed.mp4",
+    "preprocessing": "Ultralytics DetectionPredictor, rect=False",
+    "timing_scope": "preprocessed input to ONNX inference",
+    "note": "Eight preprocessed frames are cycled through during timing"
+  }
+}

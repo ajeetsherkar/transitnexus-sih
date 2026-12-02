@@ -1,0 +1,17 @@
+=== DAY 8 S1 REPEATED PROCESS RUN ===
+Run ID: launch_2
+ONNX Runtime: 1.30.0
+Provider: ['CPUExecutionProvider']
+Precision: FP32
+Intra-op threads: 4
+Inter-op threads: 1
+Input shape: (1, 3, 640, 640)
+Warm-up iterations: 20
+Timed iterations: 200
+p50: 33.496 ms
+p95: 38.422 ms
+p99: 42.149 ms
+FPS: 29.85
+Latency CSV: benchmark/results/day8_s1/repeated_runs/launch_2/20261202_015017_latency.csv
+Metadata JSON: benchmark/results/day8_s1/repeated_runs/launch_2/20261202_015017_meta.json
+DAY 8 LAUNCH_2: PASS

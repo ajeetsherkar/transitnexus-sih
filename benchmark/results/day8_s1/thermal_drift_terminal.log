@@ -1,0 +1,32 @@
+=== DAY 8 S1 1000-ITERATION DRIFT TEST ===
+ONNX Runtime: 1.30.0
+Provider: ['CPUExecutionProvider']
+Precision: FP32
+Intra-op threads: 4
+Inter-op threads: 1
+Input shape: (1, 3, 640, 640)
+Warm-up iterations: 20
+Timed iterations: 1000
+Block size: 100 iterations
+
+LATENCY BY CONSECUTIVE BLOCK
+Iterations 0001-0100: p50=39.059 ms, mean=42.177 ms, p95=53.436 ms
+Iterations 0101-0200: p50=37.909 ms, mean=40.696 ms, p95=49.686 ms
+Iterations 0201-0300: p50=33.792 ms, mean=36.180 ms, p95=49.003 ms
+Iterations 0301-0400: p50=33.971 ms, mean=33.968 ms, p95=34.117 ms
+Iterations 0401-0500: p50=34.211 ms, mean=36.043 ms, p95=48.519 ms
+Iterations 0501-0600: p50=34.649 ms, mean=34.859 ms, p95=36.152 ms
+Iterations 0601-0700: p50=37.300 ms, mean=39.503 ms, p95=55.829 ms
+Iterations 0701-0800: p50=39.389 ms, mean=45.457 ms, p95=64.987 ms
+Iterations 0801-0900: p50=35.996 ms, mean=37.657 ms, p95=45.322 ms
+Iterations 0901-1000: p50=35.967 ms, mean=37.110 ms, p95=41.760 ms
+
+OVERALL
+p50: 35.755 ms
+p95: 51.210 ms
+p99: 63.945 ms
+Mean: 38.365 ms
+Std: 7.622 ms
+Latency CSV: benchmark/results/day8_s1/thermal_drift/20261202_113632_latency.csv
+Metadata JSON: benchmark/results/day8_s1/thermal_drift/20261202_113632_meta.json
+DAY 8 DRIFT TEST: PASS

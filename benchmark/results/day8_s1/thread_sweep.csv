@@ -1,0 +1,5 @@
+intra_op_num_threads,inter_op_num_threads,iterations,p50_ms,p95_ms,p99_ms,fps,raw_csv,metadata_json
+1,1,200,110.35739550061407,124.88289790089762,142.8444617478452,9.06146792848546,benchmark/results/day8_s1/threads_1/20261202_005951_latency.csv,benchmark/results/day8_s1/threads_1/20261202_005951_meta.json
+2,1,200,59.56089599931147,66.1009847995956,77.10487708132845,16.789539230765772,benchmark/results/day8_s1/threads_2/20261202_010004_latency.csv,benchmark/results/day8_s1/threads_2/20261202_010004_meta.json
+4,1,200,33.24352050003654,39.64043720025074,48.1291085101111,30.08104992968181,benchmark/results/day8_s1/threads_4/20261202_010012_latency.csv,benchmark/results/day8_s1/threads_4/20261202_010012_meta.json
+8,1,200,34.25331200014625,39.115577100164955,44.84066875127606,29.19425718586659,benchmark/results/day8_s1/threads_8/20261202_010020_latency.csv,benchmark/results/day8_s1/threads_8/20261202_010020_meta.json
