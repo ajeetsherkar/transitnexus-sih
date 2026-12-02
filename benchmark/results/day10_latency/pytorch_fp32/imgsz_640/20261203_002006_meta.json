@@ -1,0 +1,49 @@
+{
+  "timestamp": "20261203_002006",
+  "summary": {
+    "iterations": 200,
+    "mean_ms": 56.93547287999536,
+    "std_ms": 12.220734318561814,
+    "median_ms": 53.00939600056154,
+    "p50_ms": 53.00939600056154,
+    "p95_ms": 73.59376010226696,
+    "p99_ms": 104.58900674879243,
+    "min_ms": 48.05266599942115,
+    "max_ms": 161.90591600025073
+  },
+  "environment": {
+    "cpu_model": "arm",
+    "cpu_cores": 8,
+    "ram_gb": 8.0,
+    "operating_system": "macOS-26.5.2-arm64-arm-64bit",
+    "python_version": "3.11.13",
+    "library_versions": {
+      "numpy": "2.4.6",
+      "torch": "2.14.0",
+      "onnxruntime": "1.30.0",
+      "ultralytics": "8.4.142",
+      "opencv-python": "5.0.0.93",
+      "psutil": "7.2.2",
+      "pandas": "3.0.5"
+    },
+    "git_commit": "2e2eb8f3980700367f532eb3951c769b82d3855f"
+  },
+  "metadata": {
+    "experiment": "Day 10 accuracy-latency benchmark",
+    "configuration": "PyTorch FP32",
+    "runtime": "pytorch",
+    "precision": "fp32",
+    "device": "CPU",
+    "provider": "CPU",
+    "imgsz": 640,
+    "batch": 1,
+    "warmup_iterations": 20,
+    "timed_iterations": 200,
+    "input_frames": 8,
+    "input_video": "/Users/ajeetsherkar/transitnexus-sih/data/benchmark/bench_clip_fixed.mp4",
+    "timing_scope": "preprocessed FP32 input tensor to raw model predictions",
+    "model_path": "/Users/ajeetsherkar/transitnexus-sih/models/pothole/best.pt",
+    "model_sha256": "4a1eba894263fea7874eb4ea9e4dd3887bcb4e8d2bed83ccaa098f5d3e35608f",
+    "note": "Preprocessing and model loading excluded. PyTorch tuple element 0 and ONNX raw output timed."
+  }
+}
