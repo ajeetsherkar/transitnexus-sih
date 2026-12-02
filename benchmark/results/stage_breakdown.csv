@@ -1,0 +1,7 @@
+stage,samples,mean_ms,p95_ms,share_pct
+decode,200,0.7524,1.4783,1.75
+preprocess,200,1.0959,1.3298,2.55
+inference,200,40.3622,44.0886,93.93
+NMS,200,0.3636,0.4766,0.85
+ByteTrack,200,0.3931,0.5077,0.91
+event_create,200,0.0040,0.0060,0.01
