@@ -202,6 +202,50 @@ The figures below describe different experiments and should not be interpreted a
 
 **Hardware:** the live edge measurements were taken on a laptop-based prototype. Jetson-class or rugged on-bus hardware is a production target, not hardware validated by these measurements.
 
+
+## CPU Inference Benchmark Study
+
+A separate systems-benchmarking study evaluated the TransitNexus pothole detector on an Apple M2 machine with an 8-core CPU and 8 GB RAM. The study compared PyTorch and ONNX Runtime CPU inference across three input resolutions, examined detection metrics, profiled a separate two-model pipeline, and tested ONNX Runtime intra-op thread settings.
+
+### FP32 accuracy and model-only latency
+
+The final resolution sweep used 20 warm-up calls and 200 timed observations per configuration. Latency was measured from preprocessed input to raw model predictions; preprocessing, video decoding and model loading were excluded.
+
+| Runtime | Input | p50 (ms) | p95 (ms) | p99 (ms) | mAP@50 | mAP@50–95 |
+|---|---:|---:|---:|---:|---:|---:|
+| PyTorch FP32 | 320 × 320 | 15.604 | 16.349 | 17.839 | 0.759396 | 0.374180 |
+| ONNX Runtime FP32 | 320 × 320 | 9.717 | 9.796 | 10.098 | 0.759396 | 0.374180 |
+| PyTorch FP32 | 480 × 480 | 31.574 | 36.709 | 37.857 | 0.750479 | 0.363947 |
+| ONNX Runtime FP32 | 480 × 480 | 19.968 | 29.084 | 32.668 | 0.750479 | 0.363947 |
+| PyTorch FP32 | 640 × 640 | 53.009 | 73.594 | 104.589 | 0.701279 | 0.310337 |
+| ONNX Runtime FP32 | 640 × 640 | 34.441 | 53.534 | 65.450 | 0.701279 | 0.310337 |
+
+ONNX Runtime recorded lower p50 model-only latency at all three tested resolutions. The recorded mAP@50 and mAP@50–95 values matched between runtimes at each corresponding resolution.
+
+These are descriptive results, not a fully controlled estimate of runtime-only speed-up. PyTorch received a preprocessed FP32 tensor, whereas ONNX Runtime received its NumPy representation. Each configuration had one recorded run, so the 200 observations describe within-run latency and do not establish reproducibility across independent launches.
+
+### Additional experiments
+
+| Experiment | Observation | Scope |
+|---|---|---|
+| Separate 640 × 640 model-only launch comparisons | PyTorch-to-ONNX median-latency ratios of 1.2878× and 1.2858× | Two separate comparisons; within-launch bootstrap intervals |
+| Two-model pipeline profile | Inference: 40.3622 ms of 42.9712 ms mean total latency (93.93%) | Separate pipeline experiment; 200 timed frames |
+| ONNX Runtime thread sweep | Lowest observed p50: 33.2435 ms at four intra-op threads | One run per tested thread setting |
+
+The launch-comparison ratios above are from a separate experiment and must not be confused with the resolution-sweep ratios. The pipeline profile also has a different measurement scope from the model-only benchmark.
+
+### Limitations
+
+- The validation split contained 260 images and 573 ground-truth instances. A filename-based audit flagged potential source overlap with training for 89 validation images. This indicates a source-independence concern but does not prove identical images or data leakage.
+- The 200 latency observations per configuration came from one recorded run; they do not establish between-launch variability.
+- The PyTorch and ONNX Runtime comparisons were not fully matched in all implementation details.
+- p99 estimates based on 200 observations should be interpreted cautiously.
+- FPS calculated from p50 latency is a latency-derived equivalent, not measured video-stream throughput.
+- The ONNX Runtime INT8 configuration failed validation, recording zero detection metrics. It is not considered a successful accuracy-preserving optimisation.
+- Results are limited to the tested Apple M2 hardware, software versions, dataset and measurement protocols.
+
+**Full report:** [TransitNexus CPU Inference Benchmark (PDF)](docs/TransitNexus_benchmark_v1.pdf)
+
 ## Real vs Simulated vs Production
 
 | Component | Current state | Evidence / interpretation | Production plan |
